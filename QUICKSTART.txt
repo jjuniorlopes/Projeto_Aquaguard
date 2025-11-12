@@ -1,0 +1,77 @@
+================================================================================
+  AQUAGUARD ML PROJECT - GUIA RÁPIDO
+================================================================================
+
+CONFIGURAÇÃO COMPLETA! ✓
+
+Ambiente Poetry configurado e testado
+Conexão com MySQL funcionando
+140 pacotes instalados
+Pronto para desenvolvimento
+
+--------------------------------------------------------------------------------
+COMEÇAR AGORA:
+--------------------------------------------------------------------------------
+
+1. Ativar ambiente:
+   $ poetry shell
+
+2. Testar conexão com banco:
+   $ make test-db
+
+3. OPÇÃO A - Dashboard Streamlit (RECOMENDADO):
+   $ make streamlit
+   - Abre automaticamente em http://localhost:8501
+   - Interface visual interativa
+   - Sem necessidade de código
+
+4. OPÇÃO B - Jupyter Notebook:
+   $ make notebook
+   - Abrir: notebooks/01_exploratory_data_analysis.ipynb
+   - Executar todas as células
+   - Análise com código Python
+
+--------------------------------------------------------------------------------
+COMANDOS ÚTEIS:
+--------------------------------------------------------------------------------
+
+make help       - Ver todos os comandos
+make streamlit  - Iniciar dashboard web
+make notebook   - Iniciar Jupyter
+make format     - Formatar código
+make lint       - Verificar qualidade
+poetry add X    - Adicionar pacote
+poetry show     - Ver pacotes instalados
+
+--------------------------------------------------------------------------------
+DADOS DISPONÍVEIS:
+--------------------------------------------------------------------------------
+
+Tabela: sensores_leituras (12 colunas)
+- TEMPERATURA, PH, H2S
+- OD_SAT, OD_MGL (Oxigênio Dissolvido)
+- VEL_VENTO, PAS, PAD
+- LOCAL (ponto de coleta)
+
+--------------------------------------------------------------------------------
+DOCUMENTAÇÃO:
+--------------------------------------------------------------------------------
+
+README.md                    - Visão geral do projeto
+docs/GETTING_STARTED.md      - Guia detalhado
+docs/STREAMLIT_GUIDE.md      - Guia do dashboard
+docs/DATA_DICTIONARY.md      - Dicionário de dados
+PROJECT_STATUS.md            - Status completo
+
+--------------------------------------------------------------------------------
+PRÓXIMOS PASSOS:
+--------------------------------------------------------------------------------
+
+1. ✓ Configuração do ambiente (COMPLETO)
+2. → Análise exploratória de dados (PRÓXIMO)
+3. → Feature engineering
+4. → Modelagem de ML
+5. → Avaliação e otimização
+6. → Deploy
+
+================================================================================

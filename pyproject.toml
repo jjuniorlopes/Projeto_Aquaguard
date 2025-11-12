@@ -1,0 +1,126 @@
+[tool.poetry]
+name = "aquaguard"
+version = "0.1.0"
+description = "Projeto de Machine Learning e Ciência de Dados para análise de leituras de sensores do sistema AquaGuard"
+authors = ["Igo Medeiros <igo@aquaguard.com>"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = ">=3.9,<3.9.7 || >3.9.7,<4.0"
+# Conexão com Banco de Dados
+mysql-connector-python = "^8.2.0"
+
+# Análise de Dados
+pandas = "^2.1.4"
+numpy = "^1.26.2"
+
+# Visualização
+matplotlib = "^3.8.2"
+seaborn = "^0.13.0"
+plotly = "^5.18.0"
+
+# Machine Learning
+scikit-learn = "^1.3.2"
+xgboost = "^2.0.3"
+lightgbm = "^4.1.0"
+
+# Jupyter
+jupyter = "^1.0.0"
+notebook = "^7.0.6"
+ipykernel = "^6.27.1"
+
+# Utilidades
+python-dotenv = "^1.0.0"
+tqdm = "^4.66.1"
+streamlit = "^1.50.0"
+plotly-express = "^0.4.1"
+altair = "^5.5.0"
+
+[tool.poetry.group.dev.dependencies]
+# Qualidade de Código
+black = "^23.12.1"
+flake8 = "^7.0.0"
+pylint = "^3.0.3"
+mypy = "^1.7.1"
+isort = "^5.13.2"
+
+# Testes
+pytest = "^7.4.3"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.12.0"
+
+# Jupyter para desenvolvimento
+ipython = "^8.18.1"
+
+[tool.poetry.group.ml.dependencies]
+# Deep Learning (opcional - instalar apenas se necessário)
+# tensorflow = "^2.15.0"
+# torch = "^2.1.2"
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--verbose",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[tool.pylint.messages_control]
+max-line-length = 100
+disable = [
+    "C0111",  # missing-docstring
+    "C0103",  # invalid-name
+    "R0913",  # too-many-arguments
+    "R0914",  # too-many-locals
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
