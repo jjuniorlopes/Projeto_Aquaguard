@@ -37,6 +37,28 @@ streamlit = "^1.50.0"
 plotly-express = "^0.4.1"
 altair = "^5.5.0"
 
+# Database ORM
+SQLAlchemy = "^2.0.0"
+
+# LLM and AI
+langchain = "^0.3.0"
+langchain-google-genai = "^2.0.0"
+langchain-community = "^0.3.0"
+langchain-core = "^0.3.0"
+langchain-experimental = "^0.3.0"
+
+# Document Processing for RAG
+pymupdf = "^1.24.0"
+openpyxl = "^3.1.0"
+
+# Vector Store for RAG
+faiss-cpu = "^1.8.0"
+
+# Local LLM and Embeddings (Fallback)
+langchain-huggingface = "^0.1.0"
+sentence-transformers = "^3.0.0"
+requests = "^2.31.0"
+
 [tool.poetry.group.dev.dependencies]
 # Qualidade de Código
 black = "^23.12.1"

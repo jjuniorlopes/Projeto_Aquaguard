@@ -47,6 +47,9 @@ data/processed/*.csv
 data/*.db
 *.sqlite
 
+# Embedding Cache (auto-generated)
+data/embedding_cache/
+
 # Models
 models/*.pkl
 models/*.h5
@@ -60,6 +63,11 @@ logs/
 # Environment variables
 .env
 .env.local
+
+# Streamlit secrets (contains API keys and credentials)
+.streamlit/secrets.toml
+*.key
+credentials.json
 
 # OS
 .DS_Store

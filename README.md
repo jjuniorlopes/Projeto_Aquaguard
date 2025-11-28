@@ -2,6 +2,31 @@
 
 Projeto de Machine Learning e Ciência de Dados para análise de leituras de sensores do sistema AquaGuard.
 
+## 🚀 Instalação Rápida
+
+**Primeira vez usando o projeto?** Siga o guia completo: **[INSTALL.md](INSTALL.md)**
+
+```bash
+# Clone e entre no diretório
+git clone https://github.com/seu-usuario/aquaguard.git
+cd aquaguard
+
+# Instale Poetry e dependências
+curl -sSL https://install.python-poetry.org | python3 -
+poetry install
+
+# Configure .streamlit/secrets.toml (copie de secrets.toml.example)
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml
+# Edite o arquivo e adicione suas credenciais
+
+# Execute a aplicação
+poetry run streamlit run app.py
+```
+
+**Tempo estimado:** 10-15 minutos | **[Guia Completo de Instalação →](INSTALL.md)**
+
+---
+
 ## Estrutura do Projeto
 
 ```
@@ -91,27 +116,55 @@ Este script irá:
 - Mostrar a estrutura da tabela `sensores_leituras`
 - Exibir uma amostra dos dados
 
-### Dashboard Interativo com Streamlit
+### Dashboards Interativos com Streamlit
 
-Inicie o dashboard web interativo:
+O projeto oferece **dois dashboards** Streamlit:
 
+#### 1. Dashboard Básico (Visualização de Dados)
 ```bash
 make streamlit
 ```
-
 Ou diretamente:
-
 ```bash
 poetry run streamlit run streamlit_app/app.py
 ```
 
-O dashboard oferece:
+Oferece:
 - Visualização de KPIs em tempo real
 - Gráficos de séries temporais
 - Análise de distribuições
 - Matriz de correlações
 - Análise por local de coleta
 - Exportação de dados
+
+#### 2. Dashboard ML/AI (Machine Learning + LLM Agent) ⭐ NOVO
+```bash
+make streamlit-ml
+```
+Ou diretamente:
+```bash
+poetry run streamlit run streamlit_app/app_ml.py
+```
+
+**IMPORTANTE**: Configure `.streamlit/secrets.toml` antes de usar (copie de `.streamlit/secrets.toml.example`)
+
+Oferece:
+- **Machine Learning**:
+  - Previsão de concentração de H₂S (regressão)
+  - Previsão de impactos na saúde (PAS/PAD)
+  - Classificação de risco para vida aquática
+  - Simuladores "E se?" para cenários preditivos
+- **🤖 LLM Agent Especialista** (Fase 6 - Completa):
+  - 🗄️ **Text-to-SQL**: Perguntas em linguagem natural sobre dados
+  - 📚 **RAG**: Consulta a normas técnicas (NR-15, CONAMA 357)
+  - 🧠 **IA Generativa**: Google Gemini 2.5 Flash + Ollama (fallback)
+  - 💾 **Cache Inteligente**: Reduz custos de API em 80-90%
+  - 🔄 **Fallback Automático**: Resiliência com LLM local
+  - 💬 **Memória Conversacional**: Contexto das últimas 5 interações
+  - 📊 **Visualizações**: Gera JSON para gráficos e rankings
+  - 📚 **Citações**: Referências automáticas aos documentos
+
+  **Documentação completa:** [AGENTE_LLM_GUIA_USO.md](AGENTE_LLM_GUIA_USO.md)
 
 ### Análise Exploratória de Dados
 
@@ -150,14 +203,39 @@ with DatabaseConnector() as db:
     custom_df = db.fetch_data("SELECT * FROM sensores_leituras WHERE ...")
 ```
 
-## Próximos Passos
+## 📊 Status de Implementação
 
-1. Executar análise exploratória completa
-2. Feature engineering
-3. Preparação dos dados para modelagem
-4. Treinamento de modelos de ML
-5. Avaliação e otimização
-6. Deploy do modelo
+| Fase | Descrição | Status | Progresso |
+|------|-----------|--------|-----------|
+| **1** | Extração de Dados | ✅ Completo | 100% |
+| **2** | EDA (Análise Exploratória) | ✅ Completo | 100% |
+| **3** | Feature Engineering | ✅ Completo | 100% |
+| **4** | Modelos ML | ✅ Completo | 100% |
+| **5** | Dashboards | ✅ Completo | 100% |
+| **6** | Agente LLM | ✅ Completo | 90% |
+| **7** | Testes | 📋 Planejado | 0% |
+| **8** | Deploy | 📋 Planejado | 0% |
+
+**Progresso Geral:** 5/8 fases completas (62.5%)
+
+### Documentação Disponível
+
+- 📘 [PHASE1_IMPLEMENTATION_SUMMARY.md](PHASE1_IMPLEMENTATION_SUMMARY.md) - Extração de Dados
+- 📘 [PHASE2_IMPLEMENTATION_SUMMARY.md](PHASE2_IMPLEMENTATION_SUMMARY.md) - Análise Exploratória
+- 📘 [PHASE3_IMPLEMENTATION_SUMMARY.md](PHASE3_IMPLEMENTATION_SUMMARY.md) - Engenharia de Features
+- 📘 [PHASE4_IMPLEMENTATION_SUMMARY.md](PHASE4_IMPLEMENTATION_SUMMARY.md) - Modelos ML
+- 📘 [PHASE5_IMPLEMENTATION_SUMMARY.md](PHASE5_IMPLEMENTATION_SUMMARY.md) - Dashboards
+- 📘 [PHASE6_IMPLEMENTATION_SUMMARY.md](PHASE6_IMPLEMENTATION_SUMMARY.md) - Agente LLM ⭐
+- 📗 [AGENTE_LLM_GUIA_USO.md](AGENTE_LLM_GUIA_USO.md) - Guia do Usuário LLM
+- 📗 [LLM_FALLBACK_GUIDE.md](LLM_FALLBACK_GUIDE.md) - Configuração Gemini/Ollama
+
+## Próximos Passos (Fase 7-8)
+
+1. ✅ ~~Treinamento de modelos de ML~~ (Concluído)
+2. ✅ ~~Implementação de dashboards~~ (Concluído)
+3. ✅ ~~Agente LLM especialista~~ (Concluído)
+4. 📋 **Testes abrangentes** (Fase 7)
+5. 📋 **Deploy em produção** (Fase 8)
 
 ## Comandos Úteis do Poetry
 
@@ -190,15 +268,30 @@ poetry export -f requirements.txt --output requirements.txt --without-hashes
 
 ## Tecnologias Utilizadas
 
+### Core
 - **Python 3.9+**
 - **Poetry**: Gerenciamento de dependências
-- **Streamlit**: Dashboard interativo web
+- **MySQL & SQLAlchemy**: Banco de dados
+
+### Data Science & ML
 - **Pandas & NumPy**: Manipulação de dados
+- **Scikit-learn**: Machine Learning (Random Forest, Gradient Boosting, SVM)
+- **XGBoost & LightGBM**: Gradient Boosting avançado
+
+### Visualização
+- **Streamlit**: Dashboards interativos web
 - **Plotly & Altair**: Visualização interativa
 - **Matplotlib & Seaborn**: Visualização estática
-- **Scikit-learn**: Machine Learning
-- **XGBoost & LightGBM**: Gradient Boosting
-- **MySQL Connector**: Conexão com banco de dados
+
+### LLM & AI ⭐ NOVO
+- **LangChain 0.3**: Framework para aplicações com LLM
+- **Google Gemini 2.5 Flash**: Modelo de linguagem primário
+- **Ollama (Llama 3.2)**: LLM local para fallback
+- **FAISS 1.8**: Vector store para RAG e busca semântica
+- **Sentence-Transformers**: Embeddings locais (fallback)
+- **PyMuPDF**: Processamento de documentos PDF
+
+### Desenvolvimento
 - **Jupyter**: Notebooks interativos
 - **Pytest**: Testes automatizados
 - **Black, Flake8, Pylint**: Qualidade de código

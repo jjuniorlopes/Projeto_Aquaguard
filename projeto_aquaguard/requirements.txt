@@ -1,0 +1,15 @@
+streamlit
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+mysql-connector-python
+SQLAlchemy
+langchain
+langchain-google-genai
+langchain-community
+langchain-core
+langchain-experimental
+pymupdf
+openpyxl # Para ler .xlsx com pandas

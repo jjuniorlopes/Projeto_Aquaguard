@@ -8,7 +8,15 @@
       "Bash(poetry run python:*)",
       "Bash(poetry show:*)",
       "Bash(poetry env info:*)",
-      "Bash(poetry add:*)"
+      "Bash(poetry add:*)",
+      "Bash(poetry lock:*)",
+      "Bash(find:*)",
+      "Bash(python test_embedding_cache.py:*)",
+      "Bash(cat:*)",
+      "Bash(python scripts/train_ml_models.py:*)",
+      "Bash(test:*)",
+      "Bash(chmod:*)",
+      "Bash(python -c:*)"
     ],
     "deny": [],
     "ask": []
