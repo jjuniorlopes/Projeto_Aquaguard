@@ -86,20 +86,13 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 
 ### 4.2. Editar `.streamlit/secrets.toml`
 
-Abra o arquivo `.streamlit/secrets.toml` em um editor de texto e configure:
+**🎉 O banco de dados já está pré-configurado no código!**
+
+Você pode executar a aplicação sem configurar o banco de dados. As credenciais já estão integradas no sistema.
+
+**Para usar o Agente LLM** (opcional), abra o arquivo `.streamlit/secrets.toml` e adicione apenas:
 
 ```toml
-# ================================
-# CONFIGURAÇÃO DO BANCO DE DADOS
-# ================================
-DB_HOST = "rhmysqlsrv02.redehost.com.br"
-DB_USER = "aquagard"
-DB_PASSWORD = "sua-senha-aqui"  # ⚠️ SOLICITAR AO ADMINISTRADOR
-DB_NAME = "aquagard"
-DB_PORT = "3306"
-TABLE_SENSORES = "sensores_leituras"
-TABLE_SANEAMENTO = "municipios_saneamento_basico"
-
 # ================================
 # CONFIGURAÇÃO DO LLM (OPCIONAL)
 # ================================
@@ -114,6 +107,8 @@ GOOGLE_API_KEY = "sua-chave-google-aqui"  # Obter em: https://aistudio.google.co
 # Configuração automática (tenta Google primeiro, depois Ollama)
 LLM_PROVIDER = "auto"
 ```
+
+**Nota:** Se você quiser usar um banco de dados diferente, pode adicionar a configuração do MySQL ao arquivo `secrets.toml` (veja `.streamlit/secrets.toml.example` para o formato).
 
 ### 4.3. Obter API Key do Google Gemini (Opcional, mas recomendado)
 

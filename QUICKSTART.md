@@ -20,36 +20,29 @@ poetry install
 
 ---
 
-## ⚙️ Passo 2: Configurar (2 min)
+## ⚙️ Passo 2: Executar Direto! (PULE SE QUISER)
+
+**🎉 O banco de dados já está pré-configurado no código!**
+
+Você pode executar agora mesmo sem configurar nada. Pule para o **Passo 3**.
+
+**Quer usar o Agente LLM?** (Opcional - só se quiser)
 
 ```bash
 # 1. Copie o arquivo de configuração
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 
-# 2. Edite o arquivo (use seu editor preferido)
+# 2. Edite e adicione apenas a API key
 nano .streamlit/secrets.toml
-# ou
-code .streamlit/secrets.toml
 ```
 
-**Mínimo necessário para funcionar:**
-
+Adicione apenas:
 ```toml
-# Banco de dados
-[mysql]
-host = "rhmysqlsrv02.redehost.com.br"
-user = "aquagard"
-password = "SUA-SENHA-AQUI"  # ⚠️ SOLICITAR AO ADMIN
-database = "aquagard"
-
-# Tabelas
-TABLE_SENSORES = "sensores_leituras"
-TABLE_SANEAMENTO = "municipios_saneamento_basico"
-
-# LLM (OPCIONAL - para Agente LLM)
 GOOGLE_API_KEY = "sua-api-key"  # https://aistudio.google.com/
 LLM_PROVIDER = "auto"
 ```
+
+**Sem LLM?** Pule este passo completamente!
 
 ---
 

@@ -1,8 +1,17 @@
 # 💧 AquaGuard - Sistema Inteligente de Monitoramento de Qualidade da Água
 
+[![Artigo Científico](https://img.shields.io/badge/Artigo-Científico-blue)](docs/Aplicacoes_de_Inteligencia_Artificial_Analise_Gas_H2S_Recursos_Hidricos_Impactos_na_Saude_Humana.pdf)
+[![Python](https://img.shields.io/badge/Python-3.9+-green.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-red.svg)](https://streamlit.io/)
+[![MicroPython](https://img.shields.io/badge/MicroPython-IoT-orange.svg)](https://micropython.org/)
+
 ## 📖 Sobre o Projeto
 
 O **AquaGuard** é um sistema integrado de monitoramento e análise de qualidade da água em corpos hídricos brasileiros, desenvolvido com **Machine Learning**, **Inteligência Artificial** e **IoT**. O projeto combina sensores físicos, análise preditiva e um agente LLM especialista para fornecer insights em tempo real sobre a saúde de rios, lagos e outros ambientes aquáticos.
+
+> 📄 **Publicação Científica:**
+> Este projeto é baseado no artigo científico: **"Aplicações de Inteligência Artificial para Análise do Gás H₂S em Recursos Hídricos e Impactos na Saúde Humana"**
+> 📖 [Leia o artigo completo (PDF)](docs/Aplicacoes_de_Inteligencia_Artificial_Analise_Gas_H2S_Recursos_Hidricos_Impactos_na_Saude_Humana.pdf)
 
 ### 🎯 Objetivos Principais
 
@@ -108,15 +117,36 @@ poetry install
 
 # 3. Configure credenciais
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
-nano .streamlit/secrets.toml  # Adicione senha do banco e API keys
+nano .streamlit/secrets.toml  # Edite com as configurações abaixo
 
 # 4. Execute a aplicação
 poetry run streamlit run app.py
 ```
 
-**⏱️ Tempo estimado:** 10-15 minutos
+### ⚙️ Configuração (Opcional)
+
+**O banco de dados já está pré-configurado no código!** 🎉
+
+Você pode executar a aplicação imediatamente sem configurar nada. As credenciais do banco de dados já estão integradas no sistema.
+
+**Configuração do LLM (Opcional - apenas para usar o Agente LLM):**
+
+Se quiser usar o **Agente LLM Especialista**, edite `.streamlit/secrets.toml`:
+
+```toml
+# Google Gemini API (Recomendado - Grátis)
+# Obtenha sua chave em: https://aistudio.google.com/
+GOOGLE_API_KEY = "sua-google-api-key-aqui"
+LLM_PROVIDER = "auto"
+```
+
+**⏱️ Tempo estimado:** 5 minutos (sem LLM) | 10 minutos (com LLM)
 
 **🌐 Acesso:** http://localhost:8501
+
+**📌 Nota:**
+- ✅ Dashboard, ML e Ranking funcionam **sem configuração**
+- ⭐ Agente LLM requer API key do Google Gemini (opcional)
 
 ---
 
@@ -373,8 +403,44 @@ Este projeto está sob licença a ser definida. Consulte o arquivo LICENSE para 
 
 ---
 
+## 📚 Publicação Científica
+
+Este projeto é fundamentado em pesquisa científica rigorosa sobre a aplicação de Inteligência Artificial na análise de qualidade da água.
+
+### 📄 Artigo
+
+**Título:** "Aplicações de Inteligência Artificial para Análise do Gás H₂S em Recursos Hídricos e Impactos na Saúde Humana"
+
+**Resumo:** O artigo apresenta uma abordagem inovadora utilizando Machine Learning e Inteligência Artificial para monitorar e prever níveis de Sulfeto de Hidrogênio (H₂S) em corpos hídricos, correlacionando com impactos na saúde humana e vida aquática. O estudo integra dados de sensores IoT, modelos preditivos e um agente LLM especialista para fornecer análises em tempo real e apoiar a tomada de decisões em gestão ambiental.
+
+**Acesso:** 📖 [Leia o artigo completo (PDF)](docs/Aplicacoes_de_Inteligencia_Artificial_Analise_Gas_H2S_Recursos_Hidricos_Impactos_na_Saude_Humana.pdf)
+
+**Principais Contribuições:**
+- 🔬 Modelo preditivo de H₂S com alta acurácia
+- 🏥 Correlação entre qualidade da água e saúde humana
+- 🤖 Agente LLM para consultas em linguagem natural
+- 🌊 Sistema integrado IoT + ML + IA
+- 📊 Visualizações interativas e dashboards
+
+**Palavras-chave:** Inteligência Artificial, Machine Learning, Qualidade da Água, H₂S, Saúde Pública, IoT, MicroPython, LLM
+
+### 📖 Como Citar
+
+```bibtex
+@article{aquaguard2025,
+  title={Aplicações de Inteligência Artificial para Análise do Gás H₂S em Recursos Hídricos e Impactos na Saúde Humana},
+  author={[Autor(es)]},
+  journal={[Nome da Revista/Conferência]},
+  year={2025},
+  note={Sistema AquaGuard - \url{https://github.com/seu-usuario/aquaguard}}
+}
+```
+
+---
+
 ## 🔗 Links Úteis
 
+- 📄 **[Artigo Científico (PDF)](docs/Aplicacoes_de_Inteligencia_Artificial_Analise_Gas_H2S_Recursos_Hidricos_Impactos_na_Saude_Humana.pdf)** - Publicação científica
 - 🎮 **[Simulador MicroPython (Wokwi)](https://wokwi.com/projects/444705425947549697)** - Teste os sensores online
 - 📖 **[Documentação Completa](DOCS_INDEX.md)** - Índice de 27 documentos
 - ⚡ **[Início Rápido](QUICKSTART.md)** - Comece em 5 minutos

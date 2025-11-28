@@ -10,28 +10,33 @@ import mysql.connector # Garantindo que a biblioteca do conector está sendo usa
 # --- Leitura Segura de Secrets ---
 
 def get_db_connection_url():
-    """Constrói a URL de conexão ao MySQL usando os secrets do Streamlit."""
+    """Constrói a URL de conexão ao MySQL usando os secrets do Streamlit ou credenciais padrão."""
     try:
         # Tenta obter a string completa (ideal para debug e fácil configuração)
         full_string = st.secrets.get("DB_CONNECTION_STRING")
         if full_string:
             # Assume que a string completa foi definida corretamente no secrets.toml
             return full_string
-            
-        # Constrói a string a partir dos componentes
+
+        # Constrói a string a partir dos componentes do secrets.toml
         host = st.secrets["mysql"]["host"]
         user = st.secrets["mysql"]["user"]
         password = st.secrets["mysql"]["password"]
         database = st.secrets["mysql"]["database"]
-            
+
         # Formato de URL de conexão do SQLAlchemy
         # Usa 'mysql+mysqlconnector' para garantir que o driver correto seja utilizado
         return f"mysql+mysqlconnector://{user}:{password}@{host}:3306/{database}"
-            
-    except KeyError as e:
-        # Erro se as chaves não estiverem no secrets.toml
-        st.error(f"Erro: Credenciais do MySQL não encontradas em 'secrets.toml'. Verifique a chave: {e}")
-        return None
+
+    except (KeyError, FileNotFoundError, AttributeError):
+        # Fallback para credenciais padrão se secrets.toml não estiver configurado
+        # CREDENCIAIS PADRÃO DO PROJETO AQUAGUARD
+        host = "rhmysqlsrv02.redehost.com.br"
+        user = "aquagard"
+        password = "Aqu4guard*"
+        database = "aquagard"
+
+        return f"mysql+mysqlconnector://{user}:{password}@{host}:3306/{database}"
 
 # Constrói e retorna o motor de conexão (com correções de resiliência)
 @st.cache_resource(ttl=3600) # Cache o engine por 1 hora
