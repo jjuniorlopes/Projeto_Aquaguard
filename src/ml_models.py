@@ -30,7 +30,18 @@ def train_and_evaluate_regressor(df, target_column, feature_columns):
     df_processed = preprocess_data(df.copy())
     df_engineered = create_engineering_features(df_processed.copy())
 
-    X = df_engineered[feature_columns]
+    # Filtrar feature_columns para incluir apenas as que existem em df_engineered
+    available_features = [col for col in feature_columns if col in df_engineered.columns]
+    missing_features = [col for col in feature_columns if col not in df_engineered.columns]
+
+    if missing_features:
+        st.warning(f"Features não encontradas nos dados e serão ignoradas: {missing_features}")
+
+    if not available_features:
+        st.error(f"Nenhuma feature válida encontrada para o modelo de regressão '{target_column}'.")
+        return None, {}, pd.DataFrame(), None
+
+    X = df_engineered[available_features]
     y = df_engineered[target_column]
 
     # Remover linhas com NaN na variável alvo após pré-processamento
@@ -38,12 +49,12 @@ def train_and_evaluate_regressor(df, target_column, feature_columns):
     combined = pd.concat([X, y], axis=1).dropna()
     if combined.shape[0] < initial_rows:
         st.warning(f"Foram removidas {initial_rows - combined.shape[0]} linhas devido a valores ausentes em features ou no alvo '{target_column}' após o pré-processamento.")
-    X = combined[feature_columns]
+    X = combined[available_features]
     y = combined[target_column]
 
     if X.empty or y.empty:
         st.error(f"Dados insuficientes para treinar o modelo de regressão para '{target_column}' após o pré-processamento.")
-        return None, {}, pd.DataFrame()
+        return None, {}, pd.DataFrame(), None
 
     # 4. Divisão dos Dados
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -179,20 +190,31 @@ def train_and_evaluate_classifier(df, target_column, feature_columns, categories
         st.info("Criada categoria de risco PAS/PAD: Alto Risco (PAS > 140 ou PAD > 90), Baixo Risco (Caso contrário).")
 
 
-    X = df_engineered[feature_columns]
+    # Filtrar feature_columns para incluir apenas as que existem em df_engineered
+    available_features = [col for col in feature_columns if col in df_engineered.columns]
+    missing_features = [col for col in feature_columns if col not in df_engineered.columns]
+
+    if missing_features:
+        st.warning(f"Features não encontradas nos dados e serão ignoradas: {missing_features}")
+
+    if not available_features:
+        st.error(f"Nenhuma feature válida encontrada para o modelo de classificação '{target_column}'.")
+        return None, {}, pd.DataFrame(), None
+
+    X = df_engineered[available_features]
     y = df_engineered[target_column]
-    
+
     # Remover linhas com NaN na variável alvo após pré-processamento
     initial_rows = X.shape[0]
     combined = pd.concat([X, y], axis=1).dropna()
     if combined.shape[0] < initial_rows:
         st.warning(f"Foram removidas {initial_rows - combined.shape[0]} linhas devido a valores ausentes em features ou no alvo '{target_column}' após o pré-processamento.")
-    X = combined[feature_columns]
+    X = combined[available_features]
     y = combined[target_column]
 
     if X.empty or y.empty:
         st.error(f"Dados insuficientes para treinar o modelo de classificação para '{target_column}' após o pré-processamento.")
-        return None, {}, pd.DataFrame()
+        return None, {}, pd.DataFrame(), None
 
     # Codificar variáveis categóricas se houver no X (ex: PH_Category)
     if 'PH_Category' in X.columns:

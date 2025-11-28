@@ -1,301 +1,389 @@
-# AquaGuard - Machine Learning & Data Science Project
+# 💧 AquaGuard - Sistema Inteligente de Monitoramento de Qualidade da Água
 
-Projeto de Machine Learning e Ciência de Dados para análise de leituras de sensores do sistema AquaGuard.
+## 📖 Sobre o Projeto
+
+O **AquaGuard** é um sistema integrado de monitoramento e análise de qualidade da água em corpos hídricos brasileiros, desenvolvido com **Machine Learning**, **Inteligência Artificial** e **IoT**. O projeto combina sensores físicos, análise preditiva e um agente LLM especialista para fornecer insights em tempo real sobre a saúde de rios, lagos e outros ambientes aquáticos.
+
+### 🎯 Objetivos Principais
+
+1. **Monitoramento em Tempo Real**: Coletar dados de sensores IoT (temperatura, pH, H₂S, oxigênio dissolvido, etc.)
+2. **Análise Preditiva**: Prever cenários críticos para vida aquática e saúde humana
+3. **Inteligência Artificial**: Permitir consultas em linguagem natural sobre dados e normas técnicas
+4. **Decisões Baseadas em Dados**: Auxiliar gestores públicos e ambientais na tomada de decisões
+5. **Conformidade Normativa**: Verificar aderência às normas CONAMA 357/2005 e NR-15
+
+### 🌊 Problema que Resolvemos
+
+A poluição e degradação de corpos d'água afetam diretamente:
+- 🐟 **Vida aquática**: Morte de peixes por hipóxia ou toxicidade
+- 👨‍👩‍👧‍👦 **Saúde humana**: Doenças de veiculação hídrica
+- 🏭 **Saneamento básico**: Falta de infraestrutura adequada em municípios
+
+O AquaGuard oferece uma solução acessível, escalável e inteligente para monitorar e antecipar esses problemas.
+
+---
+
+## 🔬 Componentes do Sistema
+
+### 1. 🖥️ Hardware IoT - Sensores MicroPython
+
+Os dados são coletados por sensores IoT programados em **MicroPython** que medem:
+- Temperatura da água (°C)
+- pH (acidez/alcalinidade)
+- H₂S - Sulfeto de hidrogênio (ppm)
+- OD - Oxigênio dissolvido (mg/L)
+- Velocidade do vento (m/s)
+- Pressão arterial sistólica/diastólica (PAS/PAD) - indicadores de saúde humana
+
+**🎮 Simulador de Hardware Online:**
+Você pode visualizar e testar o código MicroPython dos sensores em tempo real:
+👉 **[Wokwi - Simulador AquaGuard](https://wokwi.com/projects/444705425947549697)**
+
+O simulador permite:
+- Visualizar leituras dos sensores em tempo real
+- Modificar parâmetros ambientais
+- Testar o código antes de implantar no hardware físico
+
+### 2. 🗄️ Banco de Dados MySQL
+
+Armazena histórico de leituras dos sensores e dados de saneamento básico dos municípios brasileiros.
+
+**Tabelas principais:**
+- `sensores_leituras`: Dados dos sensores IoT
+- `municipios_saneamento_basico`: Indicadores de saneamento (IBGE/SNIS)
+
+### 3. 📊 Dashboard Interativo (Streamlit)
+
+Aplicação web com 6 páginas integradas:
+
+#### 📈 Dashboard
+- KPIs em tempo real (temperatura, pH, H₂S, OD)
+- Gráficos de séries temporais
+- Análise por local de coleta
+- Exportação de dados
+
+#### 🤖 Machine Learning
+- **Previsão de H₂S**: Antecipa níveis tóxicos para vida aquática
+- **Previsão de PAS**: Impactos na saúde humana por exposição
+- **Classificação de Risco**: Categoriza cenários (Baixo/Moderado/Alto)
+- **Visualização R²**: Avaliação de desempenho dos modelos
+- **Simuladores "E se?"**: Teste cenários futuros
+
+#### 💬 Agente LLM Especialista
+- **Text-to-SQL**: Faça perguntas em linguagem natural ("Quantos registros temos?")
+- **RAG (Retrieval-Augmented Generation)**: Consulta normas técnicas (CONAMA, NR-15)
+- **Google Gemini 2.5 + Ollama**: Fallback automático para resiliência
+- **Cache Inteligente**: Reduz custos de API em 80-90%
+- **Memória Conversacional**: Lembra das últimas 5 interações
+
+#### 🏆 Ranking de Saneamento
+- Top 10 melhores/piores municípios
+- Indicadores: água tratada, esgoto, coleta de lixo
+- Análise comparativa
+
+#### 🔬 Correlação Saneamento
+- Matriz de correlações entre indicadores
+- Identificação de padrões
+- Heatmaps interativos
+
+#### ℹ️ Sobre
+- Metodologia do projeto
+- Referências técnicas
+- Informações do sistema
+
+---
 
 ## 🚀 Instalação Rápida
 
 **Primeira vez usando o projeto?** Siga o guia completo: **[INSTALL.md](INSTALL.md)**
 
 ```bash
-# Clone e entre no diretório
+# 1. Clone o repositório
 git clone https://github.com/seu-usuario/aquaguard.git
 cd aquaguard
 
-# Instale Poetry e dependências
+# 2. Instale Poetry (gerenciador de dependências)
 curl -sSL https://install.python-poetry.org | python3 -
 poetry install
 
-# Configure .streamlit/secrets.toml (copie de secrets.toml.example)
+# 3. Configure credenciais
 cp .streamlit/secrets.toml.example .streamlit/secrets.toml
-# Edite o arquivo e adicione suas credenciais
+nano .streamlit/secrets.toml  # Adicione senha do banco e API keys
 
-# Execute a aplicação
+# 4. Execute a aplicação
 poetry run streamlit run app.py
 ```
 
-**Tempo estimado:** 10-15 minutos | **[Guia Completo de Instalação →](INSTALL.md)**
+**⏱️ Tempo estimado:** 10-15 minutos
+
+**🌐 Acesso:** http://localhost:8501
 
 ---
 
-## Estrutura do Projeto
+## 🎮 Como Usar
 
-```
-aquaguard/
-│
-├── config/                 # Configurações do projeto
-│   ├── __init__.py
-│   └── database.py        # Credenciais e config do banco de dados
-│
-├── data/                  # Dados do projeto
-│   ├── raw/              # Dados brutos extraídos do banco
-│   └── processed/        # Dados processados para ML
-│
-├── notebooks/            # Jupyter notebooks para análise
-│   └── 01_exploratory_data_analysis.ipynb
-│
-├── src/                  # Código fonte do projeto
-│   ├── __init__.py
-│   └── database_connector.py  # Módulo de conexão com MySQL
-│
-├── models/              # Modelos treinados salvos
-│
-├── .gitignore
-├── pyproject.toml      # Configuração Poetry e dependências
-├── poetry.lock         # Lock file do Poetry
-└── README.md           # Este arquivo
-```
-
-## Configuração do Ambiente
-
-Este projeto utiliza **Poetry** para gerenciamento de dependências e ambientes virtuais.
-
-### Pré-requisitos
-
-- Python 3.9+
-- Poetry instalado ([instruções de instalação](https://python-poetry.org/docs/#installation))
-
-### 1. Instalar Poetry (se ainda não tiver)
+### Executar a Aplicação
 
 ```bash
-curl -sSL https://install.python-poetry.org | python3 -
-```
+# Método 1: Via Makefile
+make run
 
-### 2. Instalar dependências do projeto
+# Método 2: Diretamente com Poetry
+poetry run streamlit run app.py
 
-```bash
-poetry install
-```
-
-Este comando irá:
-- Criar automaticamente um ambiente virtual
-- Instalar todas as dependências do projeto
-- Instalar as dependências de desenvolvimento (pytest, black, flake8, etc.)
-
-### 3. Ativar o ambiente virtual
-
-```bash
+# Método 3: Ativar ambiente virtual
 poetry shell
+streamlit run app.py
 ```
-
-Ou execute comandos diretamente com `poetry run`:
-
-```bash
-poetry run python src/database_connector.py
-```
-
-### 4. Configuração do Banco de Dados
-
-As credenciais do banco de dados estão configuradas em `config/database.py`:
-
-- **Host**: rhmysqlsrv02.redehost.com.br
-- **Usuário**: aquagard
-- **Banco**: aquagard
-- **Porta**: 3306
-- **Tabela principal**: sensores_leituras
-
-## Como Usar
 
 ### Testar Conexão com Banco de Dados
 
 ```bash
-poetry run python src/database_connector.py
+make test-db
+# ou
+poetry run python src/database_llm.py
 ```
 
-Este script irá:
-- Conectar ao banco de dados
-- Mostrar a estrutura da tabela `sensores_leituras`
-- Exibir uma amostra dos dados
-
-### Dashboards Interativos com Streamlit
-
-O projeto oferece **dois dashboards** Streamlit:
-
-#### 1. Dashboard Básico (Visualização de Dados)
-```bash
-make streamlit
-```
-Ou diretamente:
-```bash
-poetry run streamlit run streamlit_app/app.py
-```
-
-Oferece:
-- Visualização de KPIs em tempo real
-- Gráficos de séries temporais
-- Análise de distribuições
-- Matriz de correlações
-- Análise por local de coleta
-- Exportação de dados
-
-#### 2. Dashboard ML/AI (Machine Learning + LLM Agent) ⭐ NOVO
-```bash
-make streamlit-ml
-```
-Ou diretamente:
-```bash
-poetry run streamlit run streamlit_app/app_ml.py
-```
-
-**IMPORTANTE**: Configure `.streamlit/secrets.toml` antes de usar (copie de `.streamlit/secrets.toml.example`)
-
-Oferece:
-- **Machine Learning**:
-  - Previsão de concentração de H₂S (regressão)
-  - Previsão de impactos na saúde (PAS/PAD)
-  - Classificação de risco para vida aquática
-  - Simuladores "E se?" para cenários preditivos
-- **🤖 LLM Agent Especialista** (Fase 6 - Completa):
-  - 🗄️ **Text-to-SQL**: Perguntas em linguagem natural sobre dados
-  - 📚 **RAG**: Consulta a normas técnicas (NR-15, CONAMA 357)
-  - 🧠 **IA Generativa**: Google Gemini 2.5 Flash + Ollama (fallback)
-  - 💾 **Cache Inteligente**: Reduz custos de API em 80-90%
-  - 🔄 **Fallback Automático**: Resiliência com LLM local
-  - 💬 **Memória Conversacional**: Contexto das últimas 5 interações
-  - 📊 **Visualizações**: Gera JSON para gráficos e rankings
-  - 📚 **Citações**: Referências automáticas aos documentos
-
-  **Documentação completa:** [AGENTE_LLM_GUIA_USO.md](AGENTE_LLM_GUIA_USO.md)
-
-### Análise Exploratória de Dados
-
-Abra o Jupyter Notebook:
+### Testar Agente LLM
 
 ```bash
-poetry run jupyter notebook notebooks/01_exploratory_data_analysis.ipynb
+make test-llm
+# ou
+poetry run python scripts/test_llm_agent.py
 ```
 
-O notebook inclui:
-- Conexão com o banco de dados
-- Carregamento dos dados
-- Análise descritiva
-- Visualizações
-- Detecção de outliers
-- Salvamento dos dados processados
-
-## Módulos Disponíveis
-
-### DatabaseConnector
-
-Classe para gerenciar conexões e queries ao banco MySQL:
-
-```python
-from src.database_connector import DatabaseConnector
-
-# Usando context manager (recomendado)
-with DatabaseConnector() as db:
-    # Obter informações da tabela
-    table_info = db.get_table_info('sensores_leituras')
-
-    # Carregar dados
-    df = db.get_all_sensors_data()
-
-    # Executar query personalizada
-    custom_df = db.fetch_data("SELECT * FROM sensores_leituras WHERE ...")
-```
-
-## 📊 Status de Implementação
-
-| Fase | Descrição | Status | Progresso |
-|------|-----------|--------|-----------|
-| **1** | Extração de Dados | ✅ Completo | 100% |
-| **2** | EDA (Análise Exploratória) | ✅ Completo | 100% |
-| **3** | Feature Engineering | ✅ Completo | 100% |
-| **4** | Modelos ML | ✅ Completo | 100% |
-| **5** | Dashboards | ✅ Completo | 100% |
-| **6** | Agente LLM | ✅ Completo | 90% |
-| **7** | Testes | 📋 Planejado | 0% |
-| **8** | Deploy | 📋 Planejado | 0% |
-
-**Progresso Geral:** 5/8 fases completas (62.5%)
-
-### Documentação Disponível
-
-- 📘 [PHASE1_IMPLEMENTATION_SUMMARY.md](PHASE1_IMPLEMENTATION_SUMMARY.md) - Extração de Dados
-- 📘 [PHASE2_IMPLEMENTATION_SUMMARY.md](PHASE2_IMPLEMENTATION_SUMMARY.md) - Análise Exploratória
-- 📘 [PHASE3_IMPLEMENTATION_SUMMARY.md](PHASE3_IMPLEMENTATION_SUMMARY.md) - Engenharia de Features
-- 📘 [PHASE4_IMPLEMENTATION_SUMMARY.md](PHASE4_IMPLEMENTATION_SUMMARY.md) - Modelos ML
-- 📘 [PHASE5_IMPLEMENTATION_SUMMARY.md](PHASE5_IMPLEMENTATION_SUMMARY.md) - Dashboards
-- 📘 [PHASE6_IMPLEMENTATION_SUMMARY.md](PHASE6_IMPLEMENTATION_SUMMARY.md) - Agente LLM ⭐
-- 📗 [AGENTE_LLM_GUIA_USO.md](AGENTE_LLM_GUIA_USO.md) - Guia do Usuário LLM
-- 📗 [LLM_FALLBACK_GUIDE.md](LLM_FALLBACK_GUIDE.md) - Configuração Gemini/Ollama
-
-## Próximos Passos (Fase 7-8)
-
-1. ✅ ~~Treinamento de modelos de ML~~ (Concluído)
-2. ✅ ~~Implementação de dashboards~~ (Concluído)
-3. ✅ ~~Agente LLM especialista~~ (Concluído)
-4. 📋 **Testes abrangentes** (Fase 7)
-5. 📋 **Deploy em produção** (Fase 8)
-
-## Comandos Úteis do Poetry
+### Ver Todos os Comandos
 
 ```bash
-# Adicionar nova dependência
-poetry add nome-do-pacote
-
-# Adicionar dependência de desenvolvimento
-poetry add --group dev nome-do-pacote
-
-# Atualizar dependências
-poetry update
-
-# Mostrar dependências instaladas
-poetry show
-
-# Executar testes
-poetry run pytest
-
-# Formatar código
-poetry run black src/
-
-# Verificar qualidade do código
-poetry run flake8 src/
-poetry run pylint src/
-
-# Exportar para requirements.txt (se necessário)
-poetry export -f requirements.txt --output requirements.txt --without-hashes
+make help
 ```
 
-## Tecnologias Utilizadas
+---
 
-### Core
-- **Python 3.9+**
+## 📚 Documentação Completa
+
+### Início Rápido
+- 📖 **[GETTING_STARTED.md](GETTING_STARTED.md)** - Guia de navegação (comece aqui!)
+- ⚡ **[QUICKSTART.md](QUICKSTART.md)** - Instalação em 5 minutos
+- 📥 **[INSTALL.md](INSTALL.md)** - Instalação completa e detalhada
+
+### Agente LLM (Inteligência Artificial)
+- ⚡ **[AGENTE_LLM_QUICKSTART.md](AGENTE_LLM_QUICKSTART.md)** - Configuração rápida
+- 📚 **[AGENTE_LLM_GUIA_USO.md](AGENTE_LLM_GUIA_USO.md)** - 10 exemplos práticos
+- 🔄 **[LLM_FALLBACK_GUIDE.md](LLM_FALLBACK_GUIDE.md)** - Gemini + Ollama
+
+### Referência Completa
+- 📖 **[DOCS_INDEX.md](DOCS_INDEX.md)** - Índice de 27 documentos
+- 🔧 **[PHASE6_IMPLEMENTATION_SUMMARY.md](PHASE6_IMPLEMENTATION_SUMMARY.md)** - Detalhes técnicos
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+### Hardware & IoT
+- **MicroPython**: Programação dos sensores IoT
+- **ESP32/ESP8266**: Microcontroladores (compatíveis)
+- **Sensores**: pH, H₂S, temperatura, oxigênio dissolvido
+
+### Backend & Dados
+- **Python 3.9+**: Linguagem principal
 - **Poetry**: Gerenciamento de dependências
-- **MySQL & SQLAlchemy**: Banco de dados
-
-### Data Science & ML
+- **MySQL**: Banco de dados relacional
+- **SQLAlchemy**: ORM para queries
 - **Pandas & NumPy**: Manipulação de dados
-- **Scikit-learn**: Machine Learning (Random Forest, Gradient Boosting, SVM)
-- **XGBoost & LightGBM**: Gradient Boosting avançado
+
+### Machine Learning
+- **Scikit-learn**: Random Forest, Gradient Boosting, SVM
+- **XGBoost & LightGBM**: Modelos de ensemble avançados
+- Modelos de **Regressão**: H₂S, PAS
+- Modelos de **Classificação**: Risco ambiental
 
 ### Visualização
-- **Streamlit**: Dashboards interativos web
-- **Plotly & Altair**: Visualização interativa
-- **Matplotlib & Seaborn**: Visualização estática
+- **Streamlit**: Dashboards interativos
+- **Plotly**: Gráficos dinâmicos
+- **Matplotlib & Seaborn**: Visualizações estáticas
 
-### LLM & AI ⭐ NOVO
-- **LangChain 0.3**: Framework para aplicações com LLM
+### Inteligência Artificial
+- **LangChain 0.3**: Framework para LLM
 - **Google Gemini 2.5 Flash**: Modelo de linguagem primário
-- **Ollama (Llama 3.2)**: LLM local para fallback
-- **FAISS 1.8**: Vector store para RAG e busca semântica
-- **Sentence-Transformers**: Embeddings locais (fallback)
-- **PyMuPDF**: Processamento de documentos PDF
+- **Ollama (Llama 3.2)**: LLM local (fallback)
+- **FAISS 1.8**: Vector database para RAG
+- **Sentence-Transformers**: Embeddings locais
+- **PyMuPDF**: Processamento de PDFs
 
 ### Desenvolvimento
-- **Jupyter**: Notebooks interativos
+- **Jupyter**: Notebooks de análise
 - **Pytest**: Testes automatizados
 - **Black, Flake8, Pylint**: Qualidade de código
+- **Git**: Controle de versão
 
-## Autor
+---
 
-Engineering Manager - Data Science & Software Engineering
+## 📁 Estrutura do Projeto
+
+```
+aquaguard/
+│
+├── app.py                      # 🚀 Aplicação principal (ponto de entrada)
+├── pages/                      # 📄 Páginas do dashboard Streamlit
+│   ├── dashboard_page.py       # Dashboard principal
+│   ├── ml_analysis_page.py     # Machine Learning
+│   ├── llm_agent_page.py       # Agente LLM
+│   ├── sanitation_ranking_page.py
+│   ├── correlation_analysis_page.py
+│   └── about_page.py
+│
+├── src/                        # 📦 Código fonte
+│   ├── database_llm.py         # Conexão MySQL
+│   ├── ml_models.py            # Modelos de ML
+│   ├── llm_agent.py            # Agente LLM
+│   ├── llm_fallback.py         # Sistema de fallback
+│   ├── embedding_cache.py      # Cache de embeddings
+│   ├── sanitation_extractor.py # Dados de saneamento
+│   └── utils.py                # Funções utilitárias
+│
+├── scripts/                    # 🧪 Scripts de teste e treinamento
+│   ├── test_llm_agent.py       # Testes do LLM
+│   └── train_ml_models.py      # Treinar modelos
+│
+├── data/                       # 📊 Dados do projeto
+│   ├── raw/                    # Dados brutos
+│   └── processed/              # Dados processados
+│
+├── database/                   # 🗄️ Migrações e schemas
+├── reports/                    # 📑 Relatórios gerados
+├── notebooks/                  # 📓 Jupyter notebooks
+│
+├── .streamlit/                 # ⚙️ Configurações Streamlit
+│   ├── config.toml
+│   └── secrets.toml.example    # Template de credenciais
+│
+├── pyproject.toml              # 📦 Dependências Poetry
+├── Makefile                    # 🔧 Comandos úteis
+└── README.md                   # 📖 Este arquivo
+```
+
+---
+
+## 🌍 Impacto e Aplicações
+
+### Gestão Pública
+- Monitoramento de rios e lagos municipais
+- Fiscalização de indústrias poluidoras
+- Planejamento de saneamento básico
+
+### Meio Ambiente
+- Preservação de ecossistemas aquáticos
+- Detecção precoce de poluição
+- Acompanhamento de recuperação ambiental
+
+### Saúde Pública
+- Prevenção de doenças hídricas
+- Alertas de contaminação
+- Correlação saúde x qualidade da água
+
+### Pesquisa Científica
+- Análise de séries temporais ambientais
+- Validação de modelos preditivos
+- Estudos de impacto ambiental
+
+---
+
+## 🎯 Diferenciais do Projeto
+
+✅ **Open Source**: Código totalmente aberto e documentado
+✅ **Escalável**: Suporta múltiplos sensores e locais
+✅ **Inteligente**: Agente LLM para consultas em linguagem natural
+✅ **Preditivo**: Antecipa problemas antes que ocorram
+✅ **Acessível**: Interface web simples e intuitiva
+✅ **Resiliente**: Fallback automático (Gemini → Ollama)
+✅ **Econômico**: Cache reduz custos de API em 80-90%
+✅ **Documentado**: 27+ documentos de referência
+✅ **Testável**: Simulador online do hardware
+
+---
+
+## 📊 Exemplos de Uso
+
+### Exemplo 1: Consulta em Linguagem Natural
+```
+Usuário: "Qual o nível médio de H2S nos últimos 7 dias?"
+Agente LLM: "O nível médio de H₂S nos últimos 7 dias foi 3.2 ppm,
+             dentro dos limites aceitáveis segundo a CONAMA 357/2005."
+```
+
+### Exemplo 2: Previsão de Risco
+```
+Usuário: Define cenário com temperatura = 30°C, pH = 5.5, OD = 3 mg/L
+Sistema ML: "⚠️ RISCO ALTO - Previsão de H₂S: 18.5 ppm
+             Vida aquática em risco. Recomenda-se intervenção."
+```
+
+### Exemplo 3: Ranking de Municípios
+```
+Usuário: Acessa página "Ranking de Saneamento"
+Sistema: Exibe top 10 municípios com melhor/pior infraestrutura
+         de saneamento básico com gráficos interativos
+```
+
+---
+
+## 🤝 Contribuindo
+
+Contribuições são bem-vindas! Para contribuir:
+
+1. Fork o projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/NovaFuncionalidade`)
+3. Commit suas mudanças (`git commit -m 'Adiciona nova funcionalidade'`)
+4. Push para a branch (`git push origin feature/NovaFuncionalidade`)
+5. Abra um Pull Request
+
+**Antes de contribuir:**
+- Leia [INSTALL.md](INSTALL.md) para configurar o ambiente
+- Siga os padrões de código (Black, Flake8, Pylint)
+- Adicione testes para novas funcionalidades
+- Atualize a documentação conforme necessário
+
+---
+
+## 📄 Licença
+
+Este projeto está sob licença a ser definida. Consulte o arquivo LICENSE para mais detalhes.
+
+---
+
+## 📞 Suporte
+
+- **Documentação**: [DOCS_INDEX.md](DOCS_INDEX.md) - 27 documentos disponíveis
+- **Instalação**: [INSTALL.md](INSTALL.md)
+- **FAQ**: [GETTING_STARTED.md](GETTING_STARTED.md)
+- **Issues**: Abra uma issue no GitHub com detalhes completos
+
+---
+
+## 🎓 Autores e Reconhecimentos
+
+**Engineering Manager** - Data Science & Software Engineering
+
+**Agradecimentos especiais:**
+- IBGE - Dados de saneamento básico
+- Google Gemini - API de IA generativa
+- Ollama - LLM local open source
+- Comunidade Python & Streamlit
+
+---
+
+## 🔗 Links Úteis
+
+- 🎮 **[Simulador MicroPython (Wokwi)](https://wokwi.com/projects/444705425947549697)** - Teste os sensores online
+- 📖 **[Documentação Completa](DOCS_INDEX.md)** - Índice de 27 documentos
+- ⚡ **[Início Rápido](QUICKSTART.md)** - Comece em 5 minutos
+- 📥 **[Guia de Instalação](INSTALL.md)** - Instalação completa
+
+---
+
+**💧 AquaGuard - Monitorando a saúde dos nossos corpos d'água com tecnologia e inteligência! 🌊**
+
+---
+
+*Última atualização: Novembro 2025*
